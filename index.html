@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive student registration form with a dynamic student table.">
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-container">
+    <header class="page-header">
+      <p class="eyebrow">STUDENT PORTAL</p>
+      <h1>Student Registration</h1>
+      <p class="subtitle">Enter the student details below to add a record to the directory.</p>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2 id="form-heading">Personal details</h2>
+          <p>All fields are mandatory.</p>
+        </div>
+        <span class="required-note">* Required</span>
+      </div>
+
+      <form id="studentForm">
+         <div class="form-group">
+            <label for="firstName">First name <span>*</span></label>
+            <input type="text" id="firstName" name="firstName" placeholder="Enter first name" autocomplete="given-name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last name <span>*</span></label>
+            <input type="text" id="lastName" name="lastName" placeholder="Enter last name" autocomplete="family-name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address <span>*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="pincode">Pincode <span>*</span></label>
+            <input type="text" id="pincode" name="pincode" placeholder="Enter pincode" inputmode="numeric" pattern="[0-9]{4,10}" title="Enter a pincode containing 4 to 10 digits." required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="address">Address <span>*</span></label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter full address" autocomplete="street-address" required></textarea>
+          </div>
+
+          <fieldset class="form-group gender-group">
+            <legend>Gender <span>*</span></legend>
+            <div class="radio-options">
+              <label class="radio-label"><input type="radio" name="gender" value="Female" required> Female</label>
+              <label class="radio-label"><input type="radio" name="gender" value="Male"> Male</label>
+              <label class="radio-label"><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="state">State <span>*</span></label>
+            <input type="text" id="state" name="state" placeholder="Enter state" autocomplete="address-level1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country <span>*</span></label>
+            <input type="text" id="country" name="country" placeholder="Enter country" autocomplete="country-name" required>
+          </div>
+
+        <div class="form-actions">
+          <button type="reset" class="button button-secondary">Clear form</button>
+          <button type="submit" class="button button-primary">Add student <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel table-panel" aria-labelledby="table-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="table-heading">Registered students</h2>
+          <p>New submissions will appear here.</p>
+        </div>
+        <span class="count-badge" id="studentCount">0 students</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">First name</th>
+              <th scope="col">Last name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Address</th>
+              <th scope="col">Pincode</th>
+              <th scope="col">Gender</th>
+              <th scope="col">State</th>
+              <th scope="col">Country</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <tr id="emptyRow">
+              <td colspan="8" class="empty-state">No student records yet. Submit the form to add the first student.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">Student Registration • Responsive form project</footer>
+  </main>
+</body>
+</html>
